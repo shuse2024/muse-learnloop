@@ -1,5 +1,7 @@
 # Muse LearnLoop
 
+English | [简体中文](README.zh-CN.md)
+
 An LLM-maintained learning loop:
 
 ```text
@@ -14,8 +16,6 @@ Muse LearnLoop is a Git-native framework for turning source material into a main
 - Markdown wiki and source-manifest templates.
 - A public-framework / private-data repository split.
 - A coordination protocol for several Muse accounts or other agents.
-
-中文简介：Muse LearnLoop 把原始资料先保存为可回查的来源，再由 LLM 编译成持续维护的 wiki，最后用学习单元、证据、验收清单和间隔复习形成闭环。公开仓库放通用框架和示例，个人进度与私有资料放另一个私有仓库。
 
 ## Try the workbench
 
@@ -57,6 +57,7 @@ The workbench includes four importable examples:
 
 ```text
 index.html                 PWA entry point
+README.zh-CN.md            Simplified Chinese documentation
 styles.css                 Responsive light/dark styles
 app.js                     Course, state, rendering and import/export logic
 srs.js                     Pure spaced-repetition scheduling logic
