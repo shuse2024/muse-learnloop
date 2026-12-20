@@ -1,0 +1,17 @@
+{
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "name": "muse-learnloop",
+  "private": true,
+  "scripts": {
+    "build:web": "node tools/build-web.mjs",
+    "bundle": "node tools/private-bundle.mjs",
+    "ingest": "node tools/ingest.mjs",
+    "lint:wiki": "node tools/lint.mjs",
+    "retrieve": "node tools/retrieve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "version": "0.2.0"
+}

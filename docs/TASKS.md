@@ -13,14 +13,14 @@
 - [x] Add Simplified Chinese README
 - [x] Enable GitHub Pages for the public demo
 - [ ] Verify PWA install/offline behavior in real desktop, Android, and iOS browsers
-- [ ] Connect private wiki/learning data with the PWA through an import/export adapter
-- [ ] Add a generic ingest pipeline for web, PDF, transcript, notes, and GitHub sources
-- [ ] Preserve immutable raw snapshots or content-addressed source archives
-- [ ] Add repeatable lint and source-refresh automation beyond the pilot weekly check
+- [x] Connect private wiki/learning data with the PWA through a no-token private-bundle adapter
+- [x] Add a generic ingest pipeline for web, PDF, transcript, notes, and GitHub sources
+- [x] Preserve immutable raw snapshots with SHA-256 manifests for new ingests
+- [x] Add repeatable lint tooling; weekly lint and monthly stable-source checks are scheduled in Muse
 - [ ] Verify multi-Muse access to both repositories and the shared coordination mailbox
 - [ ] Verify pilot acceptance questions with the learner
 - [ ] Deep-compile handbook chapters into per-chapter wiki pages
-- [ ] Add BM25/full-text, vector, and graph retrieval with dynamic routing
+- [x] Add BM25/full-text, TF-IDF vector fallback, and graph retrieval with dynamic routing
 - [ ] Add cross-device learner-state sync or a documented Git-backed sync flow
 - [ ] Publish CI through a route with workflow permission
-- [ ] Evaluate Capacitor Android/iOS packaging
+- [x] Add Capacitor scaffold and native packaging guide; signed store builds still require accounts and devices

@@ -7,6 +7,7 @@ const STORAGE_KEY = "muse-learnloop-v2";
 const LEGACY_STORAGE_KEY = "learning-workbench-v1";
 const STATE_FORMAT = "muse-learnloop-state";
 const COURSE_FORMAT = "muse-learnloop-course";
+const PRIVATE_BUNDLE_FORMAT = "muse-learnloop-private-bundle";
 const SCHEMA_VERSION = 2;
 
 const DEFAULT_COURSE = {
@@ -204,6 +205,7 @@ function stateFromCourse(courseInput) {
     acceptance: [],
     knowledge: clone(course.knowledge),
     reminders: { memoryReview: true, sourceRefresh: true, weeklyLint: true },
+    bundleMeta: null,
     memoryCards: cardsFromCourse(course)
   };
 }
@@ -263,6 +265,7 @@ function normalizeState(input) {
       note: text(item.note)
     })) : fallback.knowledge,
     reminders: Object.assign({}, fallback.reminders, isObject(source.reminders) ? source.reminders : {}),
+    bundleMeta: isObject(source.bundleMeta) ? clone(source.bundleMeta) : null,
     memoryCards: memoryCards.filter(isObject).map((card, index) => Object.assign(
       SRS.newCard({ id: index + 1 }, todayISO()),
       clone(card),
@@ -740,6 +743,25 @@ function downloadJson(filename, payload) {
 function importPayload(parsed, sourceLabel) {
   if (!isObject(parsed)) throw new Error("JSON 根节点必须是对象");
 
+  if (parsed.format === PRIVATE_BUNDLE_FORMAT) {
+    if (!isObject(parsed.state)) throw new Error("私有学习包缺少 state");
+    if (!confirm("导入私有学习包将覆盖当前浏览器里的数据，继续？它包含个人进度，请勿公开分享。")) return false;
+    state = normalizeState(Object.assign({}, parsed.state, {
+      bundleMeta: {
+        learner: text(parsed.learner),
+        sourceRepo: text(parsed.sourceRepo),
+        sources: Array.isArray(parsed.sources) ? parsed.sources : [],
+        wikiIndex: Array.isArray(parsed.wikiIndex) ? parsed.wikiIndex : [],
+        importedAt: new Date().toISOString()
+      }
+    }));
+    reviewQueue = null;
+    save();
+    render();
+    setMessage(`私有学习包已导入（${sourceLabel}）。`);
+    return true;
+  }
+
   const isCourse = parsed.format === COURSE_FORMAT ||
     (Array.isArray(parsed.units) && !("memoryCards" in parsed) && !("tasks" in parsed));
   if (isCourse) {
@@ -757,7 +779,7 @@ function importPayload(parsed, sourceLabel) {
   }
 
   if (!("memoryCards" in parsed || "tasks" in parsed || parsed.format === STATE_FORMAT)) {
-    throw new Error("不是 Muse LearnLoop 课程包或学习备份格式");
+    throw new Error("不是 Muse LearnLoop 课程包、私有学习包或学习备份格式");
   }
   if (!confirm("导入学习备份将覆盖当前浏览器里的数据，继续？")) return false;
   state = normalizeState(parsed);
@@ -798,6 +820,21 @@ function wireEvents() {
       source: "Muse LearnLoop PWA"
     }, clone(state)));
     setMessage("学习备份已导出。它包含个人进度，请放入私有仓库或妥善保管。");
+  });
+
+  document.getElementById("btn-export-bundle").addEventListener("click", () => {
+    const meta = isObject(state.bundleMeta) ? state.bundleMeta : {};
+    downloadJson(`learnloop-private-bundle-${state.course.id}-${todayISO()}.json`, {
+      format: PRIVATE_BUNDLE_FORMAT,
+      schemaVersion: 1,
+      exportedAt: new Date().toISOString(),
+      learner: text(meta.learner),
+      sourceRepo: text(meta.sourceRepo),
+      sources: Array.isArray(meta.sources) ? meta.sources : [],
+      wikiIndex: Array.isArray(meta.wikiIndex) ? meta.wikiIndex : [],
+      state: clone(state)
+    });
+    setMessage("私有学习包已导出。它包含个人进度，只能放回私有仓库。");
   });
 
   document.getElementById("btn-export-course").addEventListener("click", () => {

@@ -194,3 +194,6 @@ node --test tests/*.test.mjs
 ## 许可证
 
 [MIT](LICENSE)
+## 工具
+
+私有学习包同步、资料摄取、lint 和检索命令行工具见 [`docs/TOOLS.md`](docs/TOOLS.md)；Capacitor 原生封装见 [`docs/NATIVE.md`](docs/NATIVE.md)。

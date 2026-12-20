@@ -1,6 +1,6 @@
 # Data Format
 
-Muse LearnLoop uses two JSON formats. Keeping them separate is the main privacy rule.
+Muse LearnLoop uses three JSON formats. Keeping shareable curriculum separate from private progress is the main privacy rule.
 
 ## 1. Course pack
 
@@ -91,6 +91,28 @@ Important fields:
 - `reminders`: learner preferences for future automation.
 
 Store learner backups in a private repository or another private location. Do not commit them to the public framework repository.
+
+## 3. Private learning bundle
+
+A private bundle is the no-token bridge between a private data repository and
+the public PWA. It wraps learner state with source and wiki metadata:
+
+```json
+{
+  "format": "muse-learnloop-private-bundle",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-20T00:00:00.000Z",
+  "learner": "feng",
+  "sourceRepo": "owner/muse-learnloop-data",
+  "sources": [],
+  "wikiIndex": ["wiki/index.md"],
+  "state": {}
+}
+```
+
+Build and apply bundles with `tools/private-bundle.mjs`. Never commit a private
+bundle to the public framework repository and never store a GitHub token in the
+PWA to fetch one.
 
 ## Legacy import
 

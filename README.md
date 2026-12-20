@@ -181,3 +181,6 @@ Those should be added only when real corpus size, collaboration needs or distrib
 ## License
 
 [MIT](LICENSE)
+## Tools
+
+Private-bundle sync, ingest, lint, and retrieval CLIs are documented in [`docs/TOOLS.md`](docs/TOOLS.md). Capacitor packaging is documented in [`docs/NATIVE.md`](docs/NATIVE.md).
