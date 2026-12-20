@@ -6,22 +6,177 @@ An LLM-maintained learning loop:
 raw sources -> compiled wiki -> learning path -> exercises -> spaced review -> lint
 ```
 
-Muse LearnLoop is a Git-native framework for turning source material into a maintained wiki and an evidence-based learning system. It is designed for personal learning first, with a generic public framework and a separate private data repository.
+Muse LearnLoop is a Git-native framework for turning source material into a maintained wiki and an evidence-based learning system. It combines:
 
-## Principles
+- A public, zero-dependency PWA learning workbench.
+- Shareable JSON course packs.
+- Private learner-state backups.
+- Markdown wiki and source-manifest templates.
+- A public-framework / private-data repository split.
+- A coordination protocol for several Muse accounts or other agents.
 
-- Raw sources are immutable and traceable.
-- The wiki is compiled once and maintained incrementally.
-- Queries read the wiki first, then verify against raw sources when needed.
-- Retrieval adapts to the corpus: index, full-text/BM25, vector search, and link graph.
-- Learning state is explicit: goals, mastery, exercises, mistakes, and review schedule.
-- Multiple agents coordinate through GitHub; conflicts are escalated to a human.
+中文简介：Muse LearnLoop 把原始资料先保存为可回查的来源，再由 LLM 编译成持续维护的 wiki，最后用学习单元、证据、验收清单和间隔复习形成闭环。公开仓库放通用框架和示例，个人进度与私有资料放另一个私有仓库。
 
-## Repository split
+## Try the workbench
 
-- Public framework: this repository.
-- Private learner data: a separate private repository created from the data template.
+Run locally:
 
-## Status
+```bash
+python3 -m http.server 8000
+```
 
-Initial specification and pilot. The first pilot topic is enterprise AI agents.
+Then open `http://localhost:8000`.
+
+Or publish the repository root with GitHub Pages and open:
+
+```text
+https://<owner>.github.io/<repository>/
+```
+
+The workbench includes four importable examples:
+
+- [AI Agent Handbook](examples/ai-agent-handbook.json)
+- [Workplace English](examples/workplace-english.json)
+- [Exam Mathematics](examples/exam-math.json)
+- [Research Reading](examples/research-reading.json)
+
+## What the PWA does
+
+- **Progress dashboard:** current unit, completed and remaining hours, target-date risk, daily capacity and due-card count.
+- **Learning units:** dates, estimated hours, descriptions, source links, status, actual minutes and evidence notes.
+- **Spaced repetition:** active recall, four self-ratings, 1 / 3 / 7 / 14 / 30 / 60-day ladder, mastery detection and seven-day due distribution.
+- **Acceptance checklist:** explicit completion criteria with status and evidence.
+- **Knowledge base:** searchable materials with category, link and note.
+- **Course packs:** import and export shareable curriculum JSON without learner progress.
+- **Learner backups:** import and export private progress JSON.
+- **Legacy migration:** imports the earlier learning-workbench backup shape.
+- **PWA behavior:** installable manifest, offline app shell, cached examples, network status and update notice.
+- **Local-first privacy:** no account, analytics, tracking or server upload; learner state stays in browser `localStorage`.
+
+## Repository layout
+
+```text
+index.html                 PWA entry point
+styles.css                 Responsive light/dark styles
+app.js                     Course, state, rendering and import/export logic
+srs.js                     Pure spaced-repetition scheduling logic
+sw.js                      Offline cache and update handling
+manifest.webmanifest       Install metadata and shortcuts
+icon.svg                   App icon
+examples/                  Four complete course packs
+templates/                 Course, source, wiki, review and task templates
+docs/
+  ARCHITECTURE.md          System and repository design
+  CASES.md                 Feasible use cases
+  DATA-FORMAT.md           Course-pack and learner-state schemas
+  PWA.md                   Run, publish, install and offline guide
+  SPEC.md                  Product specification
+  PLAN.md                  Implementation plan
+  TASKS.md                 Current task status
+tests/                     Node tests for SRS, examples and PWA assets
+```
+
+## Recommended two-repository setup
+
+### Public framework
+
+Use this repository for:
+
+- PWA code
+- Templates
+- Demo course packs
+- Documentation
+- Tests
+
+### Private learner data
+
+Create a separate private repository for:
+
+```text
+raw/            source manifests and immutable snapshots
+wiki/           compiled Markdown, index, log and lint reports
+learning/       plans, exercises, mistakes and review queues
+data/           exported workbench state
+backups/        dated learner backups
+coordination/   multi-agent task records
+tasks/          source-refresh and lint tasks
+```
+
+Do not put learner backups, credentials or private source material in the public repository. Git history is part of the privacy boundary.
+
+## Source ingest workflow
+
+1. Register the source with URL, type, license and retrieval date.
+2. For GitHub repositories, record branch and commit.
+3. Extract relevant files with Repomix or an equivalent tool.
+4. Record include/exclude rules, file count, token count and tool version.
+5. Compile original synthesis into wiki pages with provenance.
+6. Create learning units, exercises, acceptance checks and review cards.
+7. Refresh active sources weekly and stable sources monthly.
+8. If the source HEAD is unchanged, do nothing. If it changed, review the diff and update only affected pages.
+9. Lint for contradictions, stale claims, orphan pages, broken links and gaps.
+
+## Retrieval model
+
+Queries should use the cheapest reliable route:
+
+1. Wiki index and compiled pages.
+2. Full-text or BM25 for exact terms.
+3. Vector retrieval for semantic search at larger scale.
+4. Link graph for relationship questions.
+5. Raw-source verification for important conclusions.
+
+Indexes and vector stores are rebuildable derived data, not the source of truth.
+
+## Multi-agent coordination
+
+- GitHub is the source of truth for facts, task status and evidence.
+- Email or chat announces assignments, handoffs and human decisions.
+- Every task has a unique ID.
+- Completion claims link a commit, pull request, issue or file.
+- Conflicts and major synthesis rewrites stop for human decision.
+- Pull before work, push after work, never force-push.
+
+See [`templates/coordination-task.md`](templates/coordination-task.md).
+
+## Create your own course
+
+Copy [`templates/course-pack.json`](templates/course-pack.json), edit the units, acceptance items and seed cards, then import it from the PWA toolbar.
+
+Course packs are safe to share because they do not contain learner progress. Learner backups are private.
+
+Schema details: [`docs/DATA-FORMAT.md`](docs/DATA-FORMAT.md).
+
+## Tests
+
+```bash
+node --test tests/*.test.mjs
+```
+
+The tests cover spaced-repetition scheduling, example course-pack validity and required PWA assets.
+
+## Status and limits
+
+Implemented:
+
+- Generic PWA workbench
+- Four example course packs
+- Course/state import and export
+- Offline app shell
+- Templates and architecture documentation
+- Pilot workflow for compiling a GitHub handbook into a private wiki
+
+Not yet implemented in this public repository:
+
+- Built-in BM25, vector or graph search service
+- Automatic source-refresh or lint scheduler
+- Cross-device sync
+- Push notifications
+- Capacitor Android/iOS packages
+- Multi-learner accounts or permissions
+
+Those should be added only when real corpus size, collaboration needs or distribution requirements justify them.
+
+## License
+
+[MIT](LICENSE)

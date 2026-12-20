@@ -23,7 +23,10 @@ Build a GitHub-native learning management system usable by several Muse accounts
 
 ## Workbench
 - Web/PWA first for desktop, Android, and iOS.
-- Reuse the existing learning-workbench concepts: progress, units, acceptance checklist, knowledge base, and spaced repetition.
+- Generic course packs define units, acceptance items, seed cards and knowledge materials.
+- Learner state is separate private JSON stored locally and exported explicitly.
+- Progress, evidence, acceptance checklist, knowledge base, and spaced repetition are core views.
+- The PWA works offline after first load and can be installed from GitHub Pages.
 - Later wrap the same web app with Capacitor if native distribution is needed.
 
 ## Multi-agent coordination
@@ -39,8 +42,9 @@ Build a GitHub-native learning management system usable by several Muse accounts
 
 ## Pilot acceptance
 - Pilot source: Aliyun AI Agent Handbook.
-- Ingest source manifest and chapter map.
-- Compile an initial wiki index and concept map.
-- Create a learner plan with units, exercises, and review cards.
-- Verify at least five representative questions against raw sources.
-- Run one lint report.
+- Ingest source manifest and chapter map. Done in the private data repository.
+- Compile an initial wiki index and concept map. Done in the private data repository.
+- Create a learner plan with units, exercises, and review cards. Done in the private data repository.
+- Publish a generic AI Agent Handbook course pack without private progress. Done in `examples/`.
+- Verify at least five representative questions against raw sources. Pending learner review.
+- Run one lint report. Done for wiki v1; repeat after source changes or deep compilation.

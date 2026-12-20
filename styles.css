@@ -1,0 +1,120 @@
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #eef1f5;
+  --text: #1a1d21; --muted: #5c6672; --border: #d9dee6;
+  --accent: #2563eb; --accent-text: #ffffff;
+  --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121417; --surface: #1c1f24; --surface-2: #262b32;
+    --text: #e8eaed; --muted: #9aa4b2; --border: #333a44;
+    --accent: #3b82f6; --ok: #4ade80; --warn: #fbbf24; --bad: #f87171;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.55;
+}
+main, .topbar, footer { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+.topbar { padding-top: 24px; }
+.topbar h1 { margin: 0; font-size: 1.6rem; }
+.subtitle { color: var(--muted); margin: 4px 0 12px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+button, .file-btn {
+  font: inherit; cursor: pointer; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+  padding: 6px 14px; border-radius: 999px;
+}
+button:hover, .file-btn:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+button.danger { color: var(--bad); }
+button:disabled { opacity: .5; cursor: default; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+}
+.progress { border-left: 5px solid var(--accent); }
+.progress.risk-tight { border-left-color: var(--warn); }
+.progress.risk-cannot { border-left-color: var(--bad); }
+.progress .current { font-size: 1.1rem; font-weight: 600; }
+.progress .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); margin-top: 6px; }
+.progress .stats b { color: var(--text); }
+.risk-normal { color: var(--ok); } .risk-tight-t { color: var(--warn); } .risk-cannot-t { color: var(--bad); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+.tabs button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.badge {
+  background: var(--bad); color: #fff; border-radius: 999px;
+  padding: 0 7px; font-size: .8em; margin-left: 2px;
+}
+.unit-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.unit-head .date { color: var(--muted); font-variant-numeric: tabular-nums; }
+.unit-head .hours { color: var(--muted); }
+.unit.done { opacity: .75; }
+.unit.current-unit { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tag {
+  font-size: .78em; padding: 1px 8px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted);
+}
+.tag.done { color: var(--ok); } .tag.doing { color: var(--warn); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0; }
+.links a { color: var(--accent); text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.desc { color: var(--muted); margin: 6px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+input[type="text"], input[type="number"], input[type="url"], textarea, select {
+  font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
+}
+textarea { width: 100%; min-height: 56px; }
+.grow { flex: 1 1 200px; }
+label.small { color: var(--muted); font-size: .9em; }
+.review-card .front { font-size: 1.15rem; font-weight: 600; }
+.review-card .back { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.review-card .explain { color: var(--muted); }
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.grades button small { display: block; color: var(--muted); font-size: .78em; }
+.dist { display: flex; gap: 6px; align-items: flex-end; height: 72px; margin-top: 8px; }
+.dist .col { flex: 1; text-align: center; color: var(--muted); font-size: .8em; }
+.dist .bar { background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; margin: 0 auto; width: 70%; }
+table.cards { width: 100%; border-collapse: collapse; font-size: .93em; }
+table.cards th, table.cards td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.cards th { color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); }
+footer { color: var(--muted); font-size: .88em; padding: 10px 16px 32px; }
+form.stack { display: grid; gap: 8px; }
+@media (max-width: 560px) {
+  .grades { grid-template-columns: repeat(2, 1fr); }
+  table.cards .hide-sm { display: none; }
+}
+
+/* Muse LearnLoop PWA additions */
+.brand-row { display: flex; align-items: center; gap: 12px; }
+.brand-row > div { flex: 1; min-width: 0; }
+.brand-icon { border-radius: 12px; flex: 0 0 auto; }
+.network-status {
+  border: 1px solid var(--border); border-radius: 999px; color: var(--ok);
+  background: var(--surface); padding: 3px 10px; font-size: .85em; white-space: nowrap;
+}
+.network-status.offline { color: var(--warn); }
+.example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 12px; color: var(--muted); }
+.example-row button { padding: 4px 11px; font-size: .92em; }
+.app-message { min-height: 1.55em; color: var(--muted); margin: 0 0 12px; }
+.app-message:empty { min-height: 0; margin-bottom: 4px; }
+.minutes-input { width: 90px; }
+.search-input { width: 100%; margin: 10px 0; }
+.table-wrap { overflow-x: auto; }
+.knowledge-item { padding: 12px 0; border-top: 1px solid var(--border); }
+.knowledge-item:first-child { border-top: 0; }
+form.stack { margin-top: 10px; }
+.row.no-margin { margin-top: 0; }
+footer a { color: var(--accent); }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .topbar { padding-top: 16px; }
+  .brand-icon { width: 38px; height: 38px; }
+  .network-status { display: none; }
+  .toolbar button, .toolbar .file-btn { flex: 1 1 42%; text-align: center; }
+}

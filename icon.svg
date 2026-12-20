@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Muse LearnLoop">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <path d="M142 142h92c42 0 76 34 76 76v152c0-42-34-76-76-76h-92z" fill="#fff" opacity=".96"/>
+  <path d="M370 142h-60v228h60c30 0 54-24 54-54V196c0-30-24-54-54-54z" fill="#dbeafe"/>
+  <path d="M176 196h58M176 238h58M176 280h42" stroke="#2563eb" stroke-width="22" stroke-linecap="round"/>
+  <path d="M356 112a118 118 0 1 1-118 118" fill="none" stroke="#facc15" stroke-width="30" stroke-linecap="round"/>
+  <path d="M356 70v58h-58" fill="none" stroke="#facc15" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

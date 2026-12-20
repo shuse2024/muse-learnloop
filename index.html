@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Muse LearnLoop · 学习工作台</title>
+  <meta name="description" content="Git-native LLM Wiki learning loop: course units, evidence, acceptance checks, knowledge base and spaced repetition in an offline-capable PWA.">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LearnLoop">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <img class="brand-icon" src="icon.svg" alt="" width="44" height="44">
+      <div>
+        <h1 id="course-title">Muse LearnLoop</h1>
+        <p class="subtitle" id="course-subtitle">学习工作台</p>
+      </div>
+      <span id="network-status" class="network-status" role="status">在线</span>
+    </div>
+    <div class="toolbar" aria-label="数据与应用操作">
+      <button id="btn-install" type="button" class="primary" hidden>安装应用</button>
+      <label class="file-btn">导入课程包 / 备份<input id="input-import" type="file" accept="application/json,.json" hidden></label>
+      <button id="btn-export-state" type="button">导出学习备份</button>
+      <button id="btn-export-course" type="button">导出课程包</button>
+      <button id="btn-reset" type="button" class="danger">重置演示</button>
+    </div>
+    <div class="example-row" aria-label="示例课程">
+      <span>示例：</span>
+      <button type="button" data-example="examples/ai-agent-handbook.json">AI Agent Handbook</button>
+      <button type="button" data-example="examples/workplace-english.json">外企英语</button>
+      <button type="button" data-example="examples/exam-math.json">数学备考</button>
+      <button type="button" data-example="examples/research-reading.json">研究阅读</button>
+    </div>
+    <p id="app-message" class="app-message" role="status" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <section id="progress-bar" class="card progress" aria-label="进度提醒"></section>
+
+    <nav class="tabs" role="tablist" aria-label="学习工作台">
+      <button role="tab" id="tab-btn-units" aria-controls="tab-units" aria-selected="true" data-tab="units" class="active">学习单元</button>
+      <button role="tab" id="tab-btn-memory" aria-controls="tab-memory" aria-selected="false" data-tab="memory">记忆复习 <span id="due-badge" class="badge" hidden></span></button>
+      <button role="tab" id="tab-btn-acceptance" aria-controls="tab-acceptance" aria-selected="false" data-tab="acceptance">验收清单</button>
+      <button role="tab" id="tab-btn-knowledge" aria-controls="tab-knowledge" aria-selected="false" data-tab="knowledge">知识库</button>
+    </nav>
+
+    <section id="tab-units" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-units"></section>
+    <section id="tab-memory" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-memory" hidden></section>
+    <section id="tab-acceptance" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-acceptance" hidden></section>
+    <section id="tab-knowledge" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-knowledge" hidden></section>
+  </main>
+
+  <footer>
+    <p>数据只保存在本机浏览器（localStorage），不上传服务器。课程包可以公开分享；学习备份含个人进度，应放入私有仓库或妥善保管。</p>
+    <p><a href="https://github.com/shuse2024/muse-learnloop" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="docs/CASES.md">使用案例</a> · <a href="docs/DATA-FORMAT.md">数据格式</a></p>
+  </footer>
+
+  <script src="srs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
